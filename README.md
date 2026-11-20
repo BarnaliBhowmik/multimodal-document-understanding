@@ -1,6 +1,6 @@
 
 # Multimodal Document Understanding Using Vision-Language Models
-
+<img src="docs\project_architecture.png" alt="Project Status Badge" />
 A multimodal document understanding system that combines OCR-based and OCR-free Vision-Language Models with Retrieval-Augmented Generation (RAG) to extract information from documents and answer natural-language questions.
 
 **Project Status:** Week 1 — Environment Setup and Dataset Preparation  
