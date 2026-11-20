@@ -1,0 +1,10 @@
+numpy
+pandas
+Pillow
+opencv-python
+PyMuPDF
+tqdm
+matplotlib
+scikit-learn
+streamlit
+pyarrow

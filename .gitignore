@@ -35,3 +35,8 @@ checkpoints/
 # OS
 .DS_Store
 Thumbs.db
+
+data/samples/*
+!data/samples/.gitkeep
+
+.cache/
