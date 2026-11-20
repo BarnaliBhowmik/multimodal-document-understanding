@@ -99,13 +99,57 @@ The two document understanding pipelines operate independently. Their outputs ar
 
 Local development is performed on Windows using Python 3.11. Heavy model experiments are planned for Google Colab GPU.
 
+
 ## 5. Datasets
 
 ### 5.1 Primary Dataset — DocVQA
 
-Document Visual Question Answering dataset.
+The project uses the official Document Visual Question Answering (DocVQA) dataset, obtained from the [official DocVQA website](https://site.docvqa.org/datasets/docvqa).
 
-A 1,200-example sample from `nielsr/docvqa_1200_examples` has been downloaded from Hugging Face.
+The dataset contains scanned document images paired with natural-language questions and corresponding answer annotations.
+
+#### Dataset Statistics
+
+| Split | Number of Questions |
+|---|---:|
+| Training | 39,463 |
+| Validation | 5,349 |
+| Testing | 5,188 |
+| **Total** | **50,000** |
+
+#### Document Images
+
+- Total images: 12,767
+- Format: PNG
+- Extracted size: Approximately 8.02 GB
+- All 50,000 question records were successfully matched with their corresponding images.
+- Missing image references: 0.
+
+#### Annotation Fields
+
+The JSON annotation files contain:
+
+- `questionId` — Unique question identifier.
+- `question` — Natural-language question.
+- `image` — Corresponding document image path.
+- `docId` — Document identifier.
+- `ucsf_document_id` — Source document metadata.
+- `ucsf_document_page_no` — Document page number.
+- `answers` — Ground-truth answer annotations (training and validation).
+- `question_types` — Question category information (training and validation).
+
+The test annotations do not contain ground-truth answers.
+
+#### Dataset Files
+
+- `train_v1.0_withQT.json`
+- `val_v1.0_withQT.json`
+- `test_v1.0.json`
+- `spdocvqa_images.tar.gz` — Document image archive.
+
+#### Development Subset
+
+A 1,200-example subset from [`nielsr/docvqa_1200_examples`](https://huggingface.co/datasets/nielsr/docvqa_1200_examples) is retained for initial development, debugging and rapid experimentation.
 
 | Split | Number of Examples |
 |---|---:|
@@ -113,15 +157,7 @@ A 1,200-example sample from `nielsr/docvqa_1200_examples` has been downloaded fr
 | Testing | 200 |
 | **Total** | **1,200** |
 
-Available dataset fields:
-
-- `id` — Example identifier.
-- `image` — Embedded document image.
-- `query` — Natural-language question.
-- `answers` — Answer annotations.
-- `words` — Associated document words.
-- `bounding_boxes` — Spatial coordinates.
-- `answer` — Answer metadata.
+This subset provides pre-extracted document words, bounding boxes and answer annotations, making it useful for initial pipeline development.
 
 ### 5.2 Supplementary Datasets
 
@@ -131,6 +167,7 @@ Available dataset fields:
 | CORD | Receipt understanding and structured information extraction |
 
 These supplementary datasets will be considered after the primary DocVQA pipeline is operational.
+
 
 ## 6. Initial Dataset Findings
 
