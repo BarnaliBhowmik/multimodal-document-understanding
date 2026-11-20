@@ -1,10 +1,12 @@
-numpy
+﻿numpy
 pandas
 Pillow
-opencv-python
+opencv-contrib-python==4.10.0.84
 PyMuPDF
 tqdm
 matplotlib
 scikit-learn
 streamlit
 pyarrow
+paddlepaddle==3.2.0
+paddleocr==3.7.0

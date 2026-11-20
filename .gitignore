@@ -14,8 +14,9 @@ env/
 .env.*
 
 # Data
-data/raw/*
-data/processed/*
+data/raw/
+data/processed/
+data/samples/*
 !data/samples/.gitkeep
 
 # Model checkpoints

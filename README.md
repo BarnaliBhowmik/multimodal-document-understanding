@@ -1,10 +1,10 @@
 
 # Multimodal Document Understanding Using Vision-Language Models
-<img src="docs\project_architecture.png" alt="Project Status Badge" />
+<img src="docs/project_architecture.png" alt="Multimodal Document Understanding System Architecture" />
 A multimodal document understanding system that combines OCR-based and OCR-free Vision-Language Models with Retrieval-Augmented Generation (RAG) to extract information from documents and answer natural-language questions.
 
-**Project Status:** Week 1 — Environment Setup and Dataset Preparation  
-**Project Duration:** 6 Weeks  
+**Project Status:** Week 1 Completed — Environment Setup, Dataset Preparation and OCR Integration
+**Project Duration:** 6 Weeks
 **Primary Dataset:** DocVQA
 
 ---
@@ -186,33 +186,59 @@ An initial sample showed a difference between a word in the existing word annota
 
 | Week | Planned Activities | Status |
 |---|---|---|
-| Week 1 | Environment setup, dataset inspection, image preprocessing and OCR pipeline | In Progress |
+| Week 1 | Environment setup, dataset inspection, image preprocessing and OCR integration | Completed |
 | Week 2 | LayoutLMv3 integration and initial experiments | Pending |
 | Week 3 | Donut integration and comparison of OCR-based and OCR-free outputs | Pending |
 | Week 4 | RAG implementation, embeddings, FAISS indexing and LLM integration | Pending |
 | Week 5 | Streamlit application, end-to-end integration and evaluation | Pending |
 | Week 6 | Testing, performance comparison, documentation and finalization | Pending |
 
-### Week 1 — Environment and Dataset Preparation
+### Week 1 — Environment Setup and Dataset Preparation
 
-**Completed:**
+**Completed Activities:**
 
-- Created the GitHub repository.
-- Established the project directory structure.
 - Configured Python 3.11.9 virtual environment.
-- Installed initial development dependencies.
-- Created the central project configuration file.
-- Installed Hugging Face Hub and PyArrow.
-- Inspected the DocVQA dataset repository and metadata.
-- Downloaded the 1,200-example DocVQA sample.
-- Verified the training and testing splits.
-- Inspected a sample document image, question, answer, words and bounding boxes.
+- Created the GitHub repository and project directory structure.
+- Installed and verified project dependencies.
+- Downloaded and inspected the official DocVQA dataset.
+- Extracted 50,000 question records and 12,767 document images.
+- Verified all 50,000 annotation-to-image references with zero missing images.
+- Implemented image preprocessing using Pillow.
+- Successfully preprocessed all 12,767 images.
+- Verified image dimensions, grayscale mode, PNG format and aspect-ratio preservation.
+- Installed PaddlePaddle 3.2.0 and PaddleOCR 3.7.0 for CPU inference.
+- Integrated PaddleOCR using its prediction API.
+- Tested OCR on three document images.
+- Verified recognized text, confidence scores and bounding-box extraction.
+- Saved structured OCR results in JSON format.
 
-**Current activities:**
+**Image Preprocessing Results:**
 
-- Document preprocessing implementation.
-- OCR integration using PaddleOCR.
-- Validation of extracted text and bounding boxes.
+| Parameter | Result |
+|---|---|
+| Total images | 12,767 |
+| Successfully processed | 12,767 |
+| Failed | 0 |
+| Maximum image dimension | 1024 pixels |
+| Output format | PNG |
+| Output mode | Grayscale |
+| Aspect ratio | Preserved |
+
+**Initial OCR Testing Results:**
+
+| Test Image | Text Regions | Bounding Boxes | Average Confidence |
+|---|---:|---:|---:|
+| ffbf0023_4.png | 100 | 100 | 93.89% |
+| txpn0095_15.png | 48 | 48 | 95.85% |
+| gybn0226_11.png | 76 | 76 | 96.34% |
+
+PaddleOCR successfully extracted text and corresponding bounding boxes from all three test images. The results were saved as JSON files for subsequent processing.
+
+These confidence values represent OCR model confidence scores, not measured ground-truth accuracy.
+
+**Week 1 Outcome:**
+
+The development environment, official dataset preparation, image preprocessing and initial OCR integration have been completed. The project is ready to proceed to LayoutLMv3 integration in Week 2.
 
 ## 8. Evaluation Metrics
 
@@ -235,15 +261,25 @@ multimodal-document-understanding/
 │
 ├── data/
 │   ├── raw/
-│   │   └── docvqa/
+│   │   ├── docvqa/
+│   │   └── docvqa_full/
+│   │       ├── annotations/
+│   │       └── images/
 │   ├── processed/
+│   │   └── docvqa_full/
+│   │       ├── images/
+│   │       └── ocr/
 │   └── samples/
 │
 ├── notebooks/
 │
 ├── src/
 │   ├── preprocessing/
+│   │   ├── inspect_images.py
+│   │   └── preprocess_images.py
 │   ├── ocr/
+│   │   ├── run_paddleocr.py
+│   │   └── test_paddleocr_batch.py
 │   ├── models/
 │   ├── retrieval/
 │   ├── evaluation/
@@ -265,10 +301,12 @@ multimodal-document-understanding/
 |---|---|
 | Development environment | Completed |
 | Project structure | Completed |
-| DocVQA sample download | Completed |
-| Dataset inspection | Completed |
-| Image preprocessing | Pending |
-| PaddleOCR integration | Pending |
+| Official DocVQA dataset download | Completed |
+| Dataset annotation inspection | Completed |
+| Annotation-image matching | Completed |
+| Image preprocessing | Completed |
+| PaddleOCR installation | Completed |
+| Initial OCR integration and testing | Completed |
 | LayoutLMv3 integration | Pending |
 | Donut integration | Pending |
 | RAG and FAISS | Pending |
